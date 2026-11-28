@@ -1,0 +1,580 @@
+%************************************************************************************************
+%              MODELO CRIADO POR  Fernando Tinno Venceslau                                      *
+%    Fillype Oliveira Amorim, Fernando Washington Silva, Gabriel Corrêa de Abreu Guanais,       *
+%    João Victor Carrenho Alves, João Pedro Borges Dutra, Matheus Costa Mendes.                 *
+%                                                                                               *
+%    MODIFICADO POR ÁPIO CARNIELLO E SILVA     03/10/2026                                       *
+%                                                                                               *
+%                                                                                               *
+%                                                                                               *
+%************************************************************************************************
+\documentclass[12pt,a4paper]{article}
+
+% Pacotes essenciais
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{indentfirst}
+
+\geometry{left=3cm, right=2cm, top=3cm, bottom=2cm}
+\onehalfspacing
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Documentação de um Produto de Software}
+\fancyhead[R]{\small Prof Apio Carnielo e Silva}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinestyle{sql}{
+  language=SQL,//
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10},
+}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
+
+% ============================================================
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries Documentação de um \\
+Produto de Software}
+    \vspace{1cm}
+
+    {\large Versão 3.0}
+    \vspace{2cm}
+
+    {\large\bfseries Autor: Prof Apio Carniello e Silva}
+    \vspace{1cm}
+
+    {\large Autora: Alunos:}\\
+    
+    \vspace{0.5cm}
+    Fulano 1 \\
+    Fulano 2 \\
+    Fulano 3\\
+    
+    \vfill
+    {\large 2025}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Prefácio}
+\addcontentsline{toc}{section}{Prefácio}
+
+O objetivo deste documento é fornecer um roteiro para o desenvolvimento de sistemas
+de software utilizando os princípios da engenharia de software orientada a objetos
+com notação UML (\textit{Unified Modeling Language}). É destinado a todos os alunos
+da Universidade São Judas Tadeu dos cursos de Ciência da Computação, Sistemas de
+Informação e Processamento de Dados, apoiando as disciplinas de Metodologia de
+Desenvolvimento de Sistemas, Engenharia de Software I, Engenharia de Software II,
+entre outras, além do Trabalho de Graduação (TG).
+
+Esta é a versão 3.0 do documento, totalmente revisada para utilizar a notação UML e
+modelos do RUP (\textit{Rational Unified Process} -- Processo Unificado Rational).
+Neste documento são citados alguns modelos do RUP que podem ser utilizados e
+consultados na ferramenta Rational Unified Process (que faz parte da ferramenta
+Rational Suite Enterprise) ou o site da IBM. A escolha da orientação a objetos é
+devido à tendência de mercado, mas nada impede que o roteiro seja seguido no caso de
+opção pela Modelagem Estruturada (ver item Comentários sobre a Documentação).
+
+No final deste documento há um glossário; os termos que constam no glossário são
+representados no documento pela letra G em azul.
+
+Sugestões e Comentários podem ser enviados para
+\href{mailto:prof.anapaula@usjt.br}{prof.anapaula@usjt.br}. 
+
+
+
+% ============================================================
+\section*{Modelo da Documentação}
+\addcontentsline{toc}{section}{Modelo da Documentação}
+
+Esta é a parte mais importante do texto pois apresenta um roteiro de documentação
+orientado a objetos de sistemas de software utilizando notação UML, desde a fase
+inicial do projeto de software até a sua implantação.
+
+Para a criação dos diagramas aconselha-se a utilização de alguma ferramenta
+CASE\footnote{\textit{Computer Aided Software Engineering}}.
+
+% ============================================================
+\section{Introdução ao Documento}
+\par O objetivo deste capítulo é apresentar o projeto. Para tal, deve-se desenvolver um texto, com as seguintes características: impessoalidade, objetividade, clareza, precisão, coerência e concisão. A introdução deve abrange os itens a seguir.
+
+\subsection{Tema}
+\par Neste item deve-se apresentar o tema do projeto, de forma clara e objetiva
+
+\subsection{Objetivo do Projeto}
+\par Neste item devem ser descritos os objetos gerais e específicos do projeto como um todo.
+Independente do que será implementado, este item visa o entendimento global do projeto
+
+\subsection{Delimitação do Problema}
+\par Neste item deve ser descrita a delimitação do problema, que define o ponto central do projeto. Isso quer dizer que, dentro de uma ideia geral do projeto, deve-se ressaltar a ideia específica efetivamente a ser desenvolvida. É neste item que a amplitude do projeto tem sua delimitação perfeitamente definida.
+
+
+\subsection{Justificativa da Escolha do Tema}
+\par Neste item deve-se expor a motivação acadêmica para a elaboração do projeto em questão,
+detalhando os motivos de ordem teórica ou de ordem prática para a sua realização.
+
+\subsection{Método de Trabalho}
+\par Neste item deve-se descrever o método a ser utilizado para realização do projeto, o tipo de processo de desenvolvimento de software\footnote{Para maiores detalhes dos tipos de processos de desenvolvimento de software consultar o livro Engenharia de Software – Roger Pressman – 5ª edição - Capítulo 2}, a modelagem a ser utilizada (orientada a objeto, estruturada, outras).
+
+\subsection{Organização do Trabalho}
+\par Neste item deve-se descrever como o documento estará organizado.
+
+
+\subsection{Glossário}
+\par Neste item deve-se definir os termos importantes utilizados no projeto, facilitando o seu
+entendimento. Caso exista um número extenso de termos no projeto consultar e utilizar o modelo
+rup\_gloss.dot – artefato do RUP.
+\newpage
+
+
+% ============================================================
+\section{Descrição Geral do Sistema}
+\par Este capítulo tem como objetivo descrever de forma geral o sistema, o escopo e as principais funções. A descrição geral do sistema deve abrange os itens a seguir. Como referência pode-se consultar e utilizar o modelo rup\_vision\_sp.dot – artefato do RUP.
+
+\subsection{Descrição do Problema}
+\par Neste item deve ser descrito o problema que será resolvido com o desenvolvimento do sistema. As
+questões a seguir devem ser respondidas.
+\begin{itemize}
+    \item  Quem é afetado pelo sistema?
+    \item  Qual é o impacto do sistema?
+    \item  Qual seria uma boa solução para o problema?
+\end{itemize}
+
+\subsection{Principais Envolvidos e suas Características}
+
+\subsubsection{Usuários do Sistema}
+\par Neste item deve ser descrito para qual tipo de empresa se destina o sistema, os tipos de
+usuários que utilizarão o sistema
+Estas informações são importantes para a definição de usabilidade G do sistema
+
+\subsubsection{Desenvolvedores do Sistema}
+\par Neste item deve ser descrito os tipos de pessoas envolvidas em todo o desenvolvimento do
+sistema direta ou indiretamente. 
+Estas informações são importantes para a distribuição de responsabilidades e pontos-focais
+de desenvolvimento.
+
+\subsection{Regras de Negócio}
+Neste item devem ser descritas as regras de negócio relevantes para o sistema, como por exemplo,
+restrições de negócio, restrições de desempenho, tolerância à falhas, volume de informação a ser
+armazenada, estimativa de crescimento de volume, ferramentas de apoio, etc.
+\newpage
+
+% ============================================================
+\section{Requisitos do Sistema}
+
+Este capítulo tem como objetivo descrever os requisitos do sistema. No caso de sistemas que possuam
+usuários / solicitantes reais para o levantamento de requisitos, pode-se utilizar o modelo de documento de entrevista com usuários do RUP de Solicitações dos Principais Envolvidos (rup\_stkreq.dot)
+
+\subsection{Requisitos Funcionais}
+
+Neste item devem ser apresentados os requisitos funcionais que especificam ações que um sistema
+deve ser capaz de executar, ou seja, as funções do sistema. Os requisitos funcionais geralmente são
+melhor descritos em diagramas de caso de uso, juntamente com o detalhamento dos atores e de cada
+caso de uso.
+A seguir é apresentada a notação básica de um diagrama de caso de uso.
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de caso de uso.}
+\includegraphics[width=.8\textwidth]{Fig/fig1.PNG}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+Cada ator do diagrama de caso de uso deve ser descrito de forma sucinta (2 linhas) e cada caso de
+uso deve ser especificado. A seguir são apresentados itens básicos para a especificação dos casos de uso do diagrama.
+\begin{itemize}
+    \item Nome do Caso de Uso;
+    \item Breve descrição;
+    \item Atores envolvidos;
+    \item Pré-condições;
+    \item Sequência de Eventos ou Fluxo Principal de Eventos;
+    \item Pós-condições;
+    \item Exceções ou Fluxo Secundário de Eventos;
+    \item Observações.
+\end{itemize}
+
+
+Para maiores detalhes de especificação de casos de uso consultar e utilizar o modelo rup\_ucspec.dot – artefato do RUP.
+
+\subsection{Requisitos Não-Funcionais}
+
+Neste item devem ser apresentados os requisitos não funcionais, que especificam restrições sobre os
+serviços ou funções providas pelo sistema. A seguir são apresentados alguns tipos de requisitos não
+funcionais. Para maiores detalhes de requisitos não-funcionais consultar e utilizar o modelo de
+documento rup\_ucspec.dot – artefato do RUP.
+
+\begin{figure}[H]
+\centering
+\caption{Sommerville, Ian. Engenharia de Software, 6ª edição.}
+\includegraphics[width=.8\textwidth]{Fig/Fig2.PNG}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+
+\subsection{Protótipo}
+
+Neste item deve ser apresentado o protótipo do sistema que consiste na interface preliminar contendo um subconjunto de funcionalidades e telas. O protótipo deve ser incrementalmente evoluído até a concordância completa dos requisitos previstos para o sistema, de comum acordo com o usuário. O protótipo é um recurso que deve ser adotado como estratégia para levantamento, detalhamento, validação de requisitos e modelagem de interface com o usuário (usabilidade).
+
+As telas do sistema podem ser criadas na própria linguagem de desenvolvimento ou em qualquer
+outra ferramenta de desenho. Cada tela deve possuir uma descrição detalhada do seu funcionamento.
+Alguns itens importantes na descrição são:
+\begin{itemize}
+    \item Objetivo da tela;
+    \item De onde é chamada e que outras telas pode chamar;
+    \item Regras:
+        \begin{itemize}
+            \item Domínio (tamanho de campo, tipo de dados que aceita valor default);
+            \item Tipo de usuários que podem acessar;
+            \item Lógica de negócio (campos obrigatórios, validade entre datas, preenchimento anterior de um campo para efetuar uma operação, etc).
+        \end{itemize}
+\end{itemize}
+
+A descrição detalhada das telas deve registrar informações que possam ser consultadas na
+implementação do sistema, facilitando, agilizando e minimizando erros de implementação e na
+execução de testes.
+
+\subsubsection{Diagrama de Navegação}
+Neste item deve ser apresentada a sequência de navegação das telas.
+
+\subsection{Métricas e Cronograma}
+Neste item devem ser estimados os esforços necessários em termos de recursos alocados e tempo
+para a obtenção do sistema. Para realizar a estimativa, indicam-se o uso de alguma técnica de
+métrica, como Pontos de Função ou Pontos de Caso de Uso.
+Após os cálculos de métricas deve-se elaborar o cronograma detalhado do sistema, que contempla
+todas as tarefas descritas e os recursos alocados para cada tarefa, com datas para início e término de cada atividade. A sequência das tarefas e a divisão entre os recursos devem ser realizadas de acordo com o processo de desenvolvimento de software escolhido para o desenvolvimento do sistema, descrito no item 1.5.
+Para elaboração do cronograma pode-se utilizar uma ferramenta como o Microsoft Project.
+
+\newpage
+
+
+% ============================================================
+\section{Análise e Design}
+Este capítulo tem como objetivo analisar e detalhar a solução do sistema de acordo com os requisitos levantados e validados no capítulo 3. Para isso, deve-se ter uma visão geral da arquitetura do sistema e a modelagem da solução do sistema através de diagramas. Para maiores detalhes pode-se consultar artefatos do RUP da fase de análise e design.
+
+\subsection{Arquitetura do Sistema}
+
+Neste item deve ser apresentada a arquitetura de infra-estrutura do sistema, demonstrando o tipo de
+arquitetura que será utilizada (por exemplo, cliente/servidor de n-camadas), a configuração de
+hardware, de rede e de software a serem utilizados, bem como o dimensionamento mínimo de
+conexões.
+
+
+\subsection{Modelo do Domínio}
+Neste item deve ser apresentado o modelo do domínio, que representa um primeiro modelo
+conceitual do diagrama de classes. Posteriormente, esse diagrama deve ser validado e
+complementado para compor o diagrama de classes final.
+O diagrama de classes deve possuir todas as classes identificadas do sistema, deve conter os atributos e métodos de cada classe, e os relacionamento entre elas.
+A seguir é apresentada a notação básica de um diagrama de classes.
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de classes.}
+\includegraphics[width=.9\textwidth]{Fig/Fig3.PNG}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+\subsection{Diagramas de Interação}
+O diagrama de interação é composto pelos diagramas de seqüência e colaboração (comunicação, versão 2.0 UML) e modela os aspectos dinâmicos do sistema, mostrando a interação formada por um conjunto de objetos permitindo identificar mensagens que poderão ser enviadas entre eles.
+
+\subsubsection{Diagrama de Sequência}
+Neste item devem ser apresentados os diagramas de sequência essenciais ao sistema. Um
+diagrama de sequência representa interações de objetos organizadas em uma sequência
+temporal, apresentando os objetos que participam da interação e a sequência das mensagens
+trocadas. O diagrama de sequência deve validar o diagrama de classes e vice-versa.
+A seguir é apresentada a notação básica de um diagrama de sequência
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de sequência.}
+\includegraphics[width=.5\textwidth]{Fig/Fig4.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+\subsubsection{Diagrama de Colaboração / Comunicação}
+
+Esse diagrama é uma alternativa para o diagrama de seqüência (item 4.3.1). Neste item devem ser apresentados os diagramas de colaboração/comunicação essenciais ao sistema. Um diagrama de colaboração descreve um padrão de interação entre objetos, apresentando os objetos que participam da interação bem como os seus links e mensagens trocadas.
+Geralmente as ferramentas CASE geram automaticamente o diagrama de
+colaboração/comunicação a partir do diagrama de seqüência.
+A seguir é apresentada a notação básica de um diagrama de colaboração/comunicação
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de sequência.}
+\includegraphics[width=.6\textwidth]{Fig/Fig5.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+\newpage
+
+\subsection{Diagrama de Classes}
+Neste item deve ser apresentado o diagrama de classes completo e validado.
+
+\subsection{Diagrama de Atividades}
+Neste item deve ser apresentado o diagrama de atividades, que representa o detalhamento de tarefas e o fluxo de uma atividade para outra de um sistema.
+Nem todos os sistemas necessitam da elaboração do diagrama de atividades, pois nem todas as tarefas do sistema necessitam de um detalhamento. Com isso, deve-se analisar a real necessidade e no que este diagrama irá auxiliar na implementação do sistema, como: detalhamento de \textit{workflow}, de métodos, entre outros.
+A seguir é apresentada a notação básica de um diagrama de atividades.
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de atividades.}
+\includegraphics[width=.6\textwidth]{Fig/Fig6.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+\subsection{Diagrama de Estados}
+Neste item deve ser apresentado o diagrama de estados, que especifica as sequências de estados pelas quais o objeto pode passar durante seu ciclo de vida em resposta a eventos.
+Nem todos as classes necessitam da elaboração do diagrama de estados, pois nem todas as classes mudam muito de estado no seu ciclo de vida. Com isso, deve-se analisar a real necessidade desse diagrama para o desenvolvimento do sistema.
+
+A seguir é apresentada a notação básica de um diagrama de estados
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de estados.}
+\includegraphics[width=.8\textwidth]{Fig/Fig7.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+
+\subsection{Diagrama de Componentes}
+Neste item deve ser apresentado o diagrama de componentes que apresenta a organização e as dependências entre os componentes.
+
+
+\begin{figure}[H]
+\centering
+\caption{A seguir é apresentada a notação básica de um diagrama de componentes.}
+\includegraphics[width=.5\textwidth]{Fig/Fig8.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+
+\subsection{Modelo de Dados}
+
+\subsubsection{Modelo Lógico da Base de Dados}
+Neste item deve ser apresentado o modelo lógico da base de dados, que pode ser o modelo entidade-relacionamento ou objeto da base de dados. No caso do modelo entidade-relacionamento o modelo lógico deve passar por todas as regras de normalização.
+
+Como base para geração do modelo lógico pode-se utilizar o diagrama de classes. Geralmente ferramentas CASE geram automaticamente o modelo lógico da base de dados a partir do diagrama de classes.
+
+\subsubsection{Criação Física do Modelo de Dados}
+Neste item deve ser realizada a criação física do banco de dados, ou seja, a criação de \textit{scripts}.
+
+\subsubsection{Dicionário de Dados}
+Neste item deve ser criado o dicionário de dados do banco de dados, com o obejtivo de documentar todas as tabelas, atributos, \textit{stored procedures}.
+
+\subsection{Ambiente de Desenvolvimento}
+Neste item devem ser apresentados os softwares de desenvolvimento (linguagem de programação, banco de dados, ferramentas, etc.), equipamentos de hardware e redes que sejam essenciais para o desenvolvimento do sistema.
+
+\subsection{Sistemas e componentes externos utilizados}
+Neste item devem ser descritos os sistemas e componentes externos que serão utilizados no sistema. Por exemplo, sistemas que serão integrados ao sistema desenvolvido, componentes comprados ou livre que estão sendo utilizados para facilitar ou complementar o desenvolvimento do sistema.
+
+\newpage
+
+\section{Implementação}
+Este capítulo tem como objetivo a implementação das classes em termos de componentes, ou seja, toda a implementação deve ser realizada de acordo com as definições das fases anteriores e todos os recursos da programação orientada a objetos que a linguagem escolhida oferece.
+
+Geralmente ferramentas CASE geram automaticamente pseudocódigos fontes (dependendo da linguagem utilizada) baseados no diagrama de classes.
+
+Algumas boas práticas de programação devem ser seguidas para um maior entendimento do código.
+
+Algumas delas são:
+\begin{itemize}
+    \item Cabeçalho de funções contendo campos como descrição, data de criação, autor, etc;
+    \item Comentários no código;
+    \item Padronização de nomes de variáveis, parâmetros, funções, tabelas, \textit{stored procedures}, etc;
+    \item Verificação de declaração das variáveis;
+    \item Tratamento de erros;
+    \item Criação de stored procedures para acesso aos dados da base;
+    \item Utilização de padrões de projeto;
+    \item Otimização do código, utilizando os “melhores” algoritmos e funções de recursividade.
+\end{itemize}
+
+\newpage
+
+\section{Testes}
+Este capítulo tem como objetivo identificar defeitos no sistema, validar as funções do sistema, verificar se os requisitos foram implementados de forma adequada e avaliar a qualidade do software.
+Para maiores detalhes pode-se consultar artefatos do \textbf{RUP} da fase de Testes
+
+\subsection{Plano de Testes}
+Neste item deve ser criado o plano de testes do sistema, permitindo a validação do sistema por parte do desenvolvedor, através da verificação dos requisitos do sistema desenvolvido. Inicialmente, identificam-se os requisitos técnicos e funcionais do sistema, e listam-se todas as situações que podem ocorrer com o sistema (essas situações podem ser elaboradas através do diagrama de caso de uso e dos diagramas de sequência). Deve-se realizar testes de consistência de campos,
+funcionalidades, desempenho, etc. O Plano de Testes do Sistema deverá conter, no mínimo.
+
+\begin{itemize}
+    \item Nº do Teste; \vspace{-.2cm}
+    \item Descrição do Teste; \vspace{-.2cm}
+    \item Resultado Esperado.  \vspace{-.2cm}
+\end{itemize}
+
+Por conter todos os testes do sistema, este plano poderá ser um anexo na documentação do sistema. Alguns tipos de testes a serem realizados são: teste de funcionalidades, teste de usabilidade, teste de desempenho, teste de carga, teste de stress, teste de volume, teste de segurança e controle de acesso, teste de tolerância a falhas e recuperação, teste de configuração, teste de instalação, etc..
+
+Para maiores detalhes consultar o modelo de documento de plano de testes do RUP rup\_tstpln.dot.
+
+\subsection{Execução do Plano de Testes}
+Neste item devem ser registrados os testes realizados no sistema tendo como base o Plano de Testes do Sistema.
+
+O registro dos testes deve conter a identificação do sistema, o nome do realizador dos testes e a configuração do ambiente onde foi realizado o teste. Além disso, para cada teste, deve-se ter os seguintes dados:
+
+\begin{itemize}
+    \item Nº do teste; \vspace{-.2cm}
+    \item Resultado Obtido; e \vspace{-.2cm}
+    \item Comentários (se necessário). \vspace{-.2cm}
+\end{itemize}
+
+\newpage
+
+\section{Implantação}
+
+Este capítulo tem como objetivo apresentar informações relevantes para a implantação e funcionamento do sistema.
+
+\subsection{Diagrama de Implantação}
+
+Neste item deve ser apresentado o diagrama de implantação que representa a parte física do sistema, exibindo os dispositivos, as máquinas de processamento em tempo de execução e os componentes que nelas serão instalados.
+A seguir é apresentada a notação básica de um diagrama de implantação
+
+\begin{figure}[H]
+\centering
+\caption{Notação básica do diagrama de implantação.}
+\includegraphics[width=.9\textwidth]{Fig/Fig9.png}
+%{\footnotesize\center{\small Fonte: \cite{knuth:84}}} %citar e mudar fonte
+\label{fig1}
+\end{figure}
+
+
+\subsection{Manual de Implantação}
+
+Neste item deve ser elaborado o manual de instalação. Este manual deve conter a descrição passo a passo de como deve ser realizada a instalação do sistema.
+Para maiores detalhes pode-se consultar artefatos do \textbf{RUP} da fase de Instalação.
+
+\newpage
+
+\section{Manual do Usuário}
+Este capítulo tem como objetivo a elaboração de um manual do usuário. Este manual deve conter a descrição passo a passo de como utilizar o sistema.
+
+Para maiores detalhes pode-se consultar artefatos do textbf{RUP} da fase de Instalação.
+
+\newpage
+
+\section{Conclusões e Considerações Finais}
+
+Este capítulo tem como objetivo apresentar e demonstrar a aplicabilidade dos resultados obtidos, suas limitações, inovação, possíveis integrações com outros projetos e continuação do sistema em trabalhos futuros
+
+\newpage
+
+\section*{Bibliografia}
+
+Neste item devem-se apresentar todas as obras (livros, artigos, Internet, revistas, etc...) utilizadas na elaboração da documentação e na implementação do projeto.
+
+
+\newpage
+
+
+% ============================================================
+\begin{verbatim}
+    
+\end{verbatim}
+\vspace{6cm}
+\hspace{2cm}{\LARGE\textbf{{Comentários sobre a Documentação}}}
+Esta é uma parte que responde a algumas dúvidas freqüentes referente à
+documentação. Caso o leitor esteja utilizando esse documento para elaboração do TG, leia com a atenção o item 1, 2 e 3 desta seção.
+\newpage
+
+\begin{enumerate}
+    \item \textbf{Como utilizar o produto de documentação no TG?} \\
+    Esse documento tem como objetivo fornecer um roteiro que auxilie os alunos no desenvolvimento de software orientado a objetos, utilizando notação UML. Com isso, o roteiro deve ser algo flexível e adaptável a cada projeto. Cada grupo deve analisar e decidir em conjunto com o seu professor orientador os itens do documento que se aplicam para o projeto escolhido e se não há necessidade de criar ou substituir itens, informações e diagramas complementares ao roteiro.
+    
+    Além da aplicabilidade dos itens do documento, cada grupo deve decidir com o seu orientador o processo a ser utilizado ao longo do desenvolvimento, as etapas que devem ser cumpridas em cada reunião de orientação e o tipo de modelagem e implementação a ser utilizada. O desenvolvimento orientado a objetos é sugerido pela tendência de mercado, caso a escolha seja por um desenvolvimento estruturado ver item 2 desta seção.
+
+    \item \textbf{No meu TG irei utilizar Modelagem Estruturada, qual é a
+diferença?} \\
+    A diferença básica está nos diagramas e na implementação. A seguir são apresentados os itens que podem ser substituídos no roteiro e qual seria um item correspondente para a modelagem estruturada.
+    \begin{itemize}
+        \item \textbf{Item 3.1. Requisitos Funcionais}: apesar do diagrama de caso de uso ser da modelagem orientada a objetos, este pode ser utilizado na modelagem estruturada para identificar os usuários, os sistemas externos e as funções do sistema. Caso o diagrama de caso de uso não seja utilizado deve-se realizar uma descrição textual e detalhada de cada requisito;
+        \item \textbf{item 4.2 e 4.4. Diagrama de Classes}: deve-se substituir o diagrama de classes pelo diagrama de fluxo de dados (DFD) – nível 0 (diagrama de contexto), nível 1, nível 2,...nível
+n se necessário;
+    \item \textbf{Item 4.3. Diagrama de Interação}: devem-se substituir os diagramas de interação pelo dicionário de dados dos diagramas de fluxos de dados;
+    \item \textbf{Item 4.5. Diagrama de Atividades}: apesar do diagrama de atividades ser da modelagem orientada a objetos, este pode ser utilizado na modelagem estruturada para o detalhamento de funções complexas do sistema. Isso também pode ser realizado através de fluxogramas, diagramas de Nassi-Schneiderman, portugol, etc;
+    \item \textbf{Item 4.7. Diagrama de Componentes}: deve-se substituir o diagrama de componentes pelo diagrama hierárquico de funções (DHF);
+    \item \textbf{Item 5. Implementação}: deve-se utilizar toda a modelagem criada para implementação do sistema utilizando os recursos da programação estruturada;
+    \item \textbf{Item 6.1. Plano de Teste}: o plano de teste deve seguir o item 6.1, mas as situações de teste podem ser extraídas dos diagramas de fluxo de dados (DFD);
+    \item \textbf{Item 7.1. Diagrama de Implantação}: apesar do diagrama de implantação ser da modelagem orientada a objetos, este pode ser utilizado na modelagem estruturada para representar a parte física do sistema.
+    \end{itemize}
+    Para maiores detalhes sobre Modelagem Estruturada consultar o livro: Análise Estruturada Moderna. Edward Yourdon. Editora Campus, 3ª edição
+    \item \textbf{No meu TG haverá um estudo teórico além do sistema, qual é a diferença?}\\
+    A principal diferença é criação de um capítulo intermediário entre o Capítulo 1 e 2, que deve apresentar todo o estudo teórico da pesquisa. Esse capítulo deve conter basicamente os itens a seguir, mas cabe ao professor orientador definir os itens a serem criados no estudo teórico.
+    \begin{itemize}
+        \item Apresentação do Trabalho Teórico;
+        \item Justificativa do Trabalho Teórico e a relação com o projeto a ser desenvolvido;
+        \item Dissertação do Trabalho Teórico;
+        \item Análise dos resultados/Conclusão do Trabalho Teórico.
+    \end{itemize}
+    
+\end{enumerate}
+
+
+
+
+
+
+
+% ============================================================
+\section*{Glossário}
+\addcontentsline{toc}{section}{Glossário}
+
+\begin{description}
+    \item[Componente:] representa uma parte física da implementação de um sistema,
+    com o objetivo de criar código de software coeso para reutilização e manutenção.
+
+    \item[Ferramenta CASE:] auxilia no processo de desenvolvimento de software,
+    facilitando a criação de modelos e documentos.
+
+    \item[Padrões de Projeto:] soluções para problemas específicos no projeto de
+    software orientado a objetos, desenvolvidas e aperfeiçoadas ao longo do tempo.
+
+    \item[Requisito:] condição ou capacidade à qual um sistema deve se adaptar,
+    sejam necessidades dos usuários, um padrão ou uma especificação.
+
+    \item[Stored Procedures:] rotina SQL que encapsula processos de negócio,
+    armazenada no gerenciador de banco de dados.
+
+    \item[Usabilidade:] qualidade da interface homem-máquina que permite ao usuário
+    realizar com eficiência e conforto as atividades a que o sistema se destina.
+\end{description}
+
+\end{document}
